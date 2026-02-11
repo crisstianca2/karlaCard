@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Karla Alejandra 💖</title>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background: linear-gradient(135deg, #1a0f1f, #ff1e56, #ffacb7);
+  color: white;
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ================= FONDO ANIMADO ================= */
+
+.bg-heart {
+  position: fixed;
+  font-size: 18px;
+  opacity: 0.12;
+  animation: floatUp 12s linear infinite;
+  z-index: 0;
+}
+@keyframes floatUp {
+  from { transform: translateY(110vh); }
+  to { transform: translateY(-120px); }
+}
+
+.fairy {
+  position: fixed;
+  font-size: 22px;
+  opacity: 0.7;
+  pointer-events: none;
+  filter: drop-shadow(0 0 12px pink);
+  animation: fly 14s linear infinite;
+  z-index: 0;
+}
+@keyframes fly {
+  0% { transform: translateX(-80px) translateY(100vh) scale(0.6); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateX(110vw) translateY(-120px) scale(1.2); opacity: 0; }
+}
+
+/* ================= LAYOUT ================= */
+
+section {
+  position: relative;
+  z-index: 2;
+  padding: 90px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+h1 { font-size: 2.8rem; }
+h2 { font-size: 2.2rem; margin-bottom: 20px; }
+
+p {
+  font-size: 1.1rem;
+  opacity: 0.95;
+  margin-bottom: 16px;
+  text-align: justify;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 22px;
+}
+
+.hero span { color: #ffd1dc; }
+
+.hero h1 {
+  animation: heartbeat 1.6s infinite;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.hero p {
+  font-size: 1.2rem;
+  max-width: 650px;
+  margin: auto;
+}
+
+/* Botón principal */
+.btn-main {
+  margin-top: 25px;
+  padding: 14px 36px;
+  border-radius: 40px;
+  border: none;
+  background: white;
+  color: #ff1e56;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-main:hover { transform: scale(1.08); }
+
+/* ================= TARJETAS ================= */
+
+.card {
+  background: rgba(255,255,255,0.14);
+  backdrop-filter: blur(10px);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  margin-top: 25px;
+}
+
+/* ================= GALERÍA ================= */
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 20px;
+  max-height: 300px;
+  object-fit: cover;
+  box-shadow: 0 15px 35px rgba(255,0,80,0.6);
+  transition: 0.5s ease;
+  animation: loveVibrate 3.5s ease-in-out infinite,
+             glowLove 4s ease-in-out infinite;
+}
+
+/* 💓 Vibración romántica */
+@keyframes loveVibrate {
+  0% { transform: scale(1) rotate(0deg); }
+  20% { transform: scale(1.01) rotate(0.3deg); }
+  40% { transform: scale(1.02) rotate(-0.3deg); }
+  60% { transform: scale(1.01) rotate(0.2deg); }
+  80% { transform: scale(1.02) rotate(-0.2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* ✨ Glow romántico */
+@keyframes glowLove {
+  0%,100% { box-shadow: 0 15px 35px rgba(255,0,80,0.5); }
+  50% { box-shadow: 0 25px 60px rgba(255,0,120,0.9); }
+}
+
+.gallery img:hover {
+  transform: scale(1.08);
+  filter: brightness(1.1) saturate(1.2);
+}
+
+/* ================= CTA FINAL ================= */
+
+.final {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.buttons {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+button.choice {
+  padding: 14px 34px;
+  border-radius: 35px;
+  border: none;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+#yes {
+  background: #ff3b6f;
+  color: white;
+}
+#no {
+  background: white;
+  color: #ff3b6f;
+}
+
+button.choice:active {
+  transform: scale(0.95);
+}
+
+/* ================= CORAZONES AL TOCAR ================= */
+
+.tap-heart {
+  position: fixed;
+  font-size: 22px;
+  pointer-events: none;
+  animation: tapFloat 1.6s linear forwards;
+  z-index: 5;
+}
+@keyframes tapFloat {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-90px); }
+}
+
+/* ================= MODAL ROMÁNTICO ================= */
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.4s;
+  z-index: 10;
+}
+
+.modal.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: linear-gradient(135deg, #ff3b6f, #ff9a9e);
+  color: white;
+  padding: 30px 40px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(255,0,100,0.6);
+  animation: popLove 0.5s ease;
+}
+
+.modal-content button {
+  margin-top: 15px;
+  padding: 10px 28px;
+  border: none;
+  border-radius: 25px;
+  background: white;
+  color: #ff1e56;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.modal-content button:hover {
+  transform: scale(1.08);
+}
+
+@keyframes popLove {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (min-width: 700px) {
+  h1 { font-size: 3.4rem; }
+  .gallery { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ================= NAVBAR ANIMADO ================= */
+
+.love-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  background: linear-gradient(90deg, #ffffff, #ffd6e8, #ff9fc4, #ffffff);
+  overflow: hidden;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 5px 20px rgba(255,0,100,0.5);
+}
+
+.love-text {
+  white-space: nowrap;
+  font-size: 1.2rem;
+  color: black;
+  animation: moveLove 12s linear infinite;
+  padding-left: 100%;
+}
+
+/* Animación del texto */
+@keyframes moveLove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+/* Para que el contenido no quede tapado por el navbar */
+body {
+  padding-top: 50px;
+}
+
+#kissPhoto {
+  width: 100%;
+  max-width: 350px;
+  margin-top: 20px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(255,0,100,0.6);
+  display: none;
+  animation: kissPop 0.6s ease;
+}
+
+@keyframes kissPop {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- 💖 NAVBAR ANIMADO -->
+<div class="love-navbar">
+  <div class="love-text">
+    💖 Te amo 💖 Te amo 💖 Te amo 💖 Te amo 💖 Te amo 💖 Te amo 💖
+  </div>
+</div>
+
+
+<script>
+// Corazones de fondo ❤️
+for(let i=0;i<16;i++){
+  let h=document.createElement("div");
+  h.className="bg-heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(7+Math.random()*7)+"s";
+  h.style.fontSize=(14+Math.random()*26)+"px";
+  document.body.appendChild(h);
+}
+
+// Hadas 🧚‍♀️
+function createFairy() {
+  const fairy = document.createElement("div");
+  fairy.className = "fairy";
+  fairy.innerHTML = "🧚‍♀️";
+  fairy.style.top = Math.random() * window.innerHeight + "px";
+  fairy.style.animationDuration = (8 + Math.random() * 8) + "s";
+  fairy.style.fontSize = (16 + Math.random() * 24) + "px";
+  document.body.appendChild(fairy);
+  setTimeout(() => fairy.remove(), 16000);
+}
+setInterval(createFairy, 2200);
+</script>
+
+<section class="hero">
+  <h1>Para <span>Karla Alejandra</span> 💖</h1>
+  <p>
+    Esta no es una página cualquiera.  
+    Es una pequeña parte de lo que siento por ti ✨
+  </p>
+  <button class="btn-main" onclick="document.getElementById('historia').scrollIntoView({behavior:'smooth'})">
+    💌 Leer mi dedicatoria
+  </button>
+</section>
+
+<section id="historia">
+  <h2>Nuestra historia</h2>
+  <div class="card">
+    <p> Mi amor, desde el primer momento en que apareciste en mi vida, algo dentro de mí cambió. Desde ese momento tan bello que te vi en el parque, con tu carita hermosa, tu cabello lacio, tus labios perfectos, tus hoyuelos al sonreír, no fue algo ruidoso ni inmediato, sino algo profundo, como si el destino hubiera decidido escribir una nueva historia. </p> <p> Con el tiempo entendí que no eras solo una persona especial, eras esa coincidencia rara que no se repite, esa presencia que ilumina incluso los días más grises. </p> <p> Hoy puedo decir sin miedo que pensar en ti se ha convertido en una de las cosas más bonitas de mi vida 💕 cada día me enamoro más de ti, y cada día estoy más seguro de que quiero estar contigo siempre. Te amo con todo mi corazón. </p>
+    <button class="btn-main" onclick="showKiss()">💋 Kiss</button>
+
+  <img id="kissPhoto" src="img/kiss.jpeg" alt="Foto especial">
+
+  </div> 
+</section>
+
+<section>
+  <h2>Momentos que guardo en mi corazón</h2>
+  <div class="gallery">
+    <img src="img/fotoP.jpeg">
+    <img src="img/e.jpeg">
+    <img src="img/h.jpeg">
+    <img src="img/a.jpeg">
+    <img src="img/c.jpeg">
+    <img src="img/f.jpeg">
+    <img src="img/g.jpeg">
+  </div>
+</section>
+
+<!-- DEDICATORIA --> <section> <h2>Lo que siento por ti</h2> <div class="card"> <p> No sé en qué momento exacto ocurrió, pero un día me di cuenta de que ya no eras solo alguien importante para mí, sino alguien que se volvió indispensable. </p> <p> Me gusta la forma en que sonríes, la forma en que hablas, la forma en que existes. Me gustas mucho. </p> <p> Te amo mi vida ❤️ No como algo pasajero, sino como algo que crece, que se fortalece y que quiere quedarse. </p> </div> </section>
+
+<section class="final">
+  <h2>💌 ¿Quieres ser mi San Valentín?</h2>
+  <p>Es una invitación a seguir escribiendo esta historia juntos 💖</p>
+  <div class="buttons">
+    <button class="choice" id="yes">💘 Sí</button>
+    <button class="choice" id="no">💔 No</button>
+  </div>
+</section>
+
+<!-- 💌 MODAL -->
+<div id="loveModal" class="modal">
+  <div class="modal-content">
+    <h2>💖 Lo siento...</h2>
+    <p>Pero <b>"No"</b> no es una opción 😌<br><br>Te amo 💘</p>
+    <button onclick="closeModal()">💞 Entendido</button>
+  </div>
+</div>
+
+<script>
+// Botón NO 💔
+const noBtn=document.getElementById("no");
+
+noBtn.addEventListener("click",()=>{
+  noBtn.style.opacity="0";
+  noBtn.style.transform="scale(0.5)";
+  setTimeout(()=>{
+    noBtn.style.display="none";
+    document.getElementById("loveModal").classList.add("show");
+  },300);
+});
+
+function closeModal(){
+  document.getElementById("loveModal").classList.remove("show");
+}
+
+// Botón SÍ 💖
+document.getElementById("yes").addEventListener("click",()=>{
+  document.querySelector(".final").innerHTML=`
+    <h2>😍 Sabía que dirías que sí 💖</h2>
+    <p>
+      Gracias por aceptar 💕<br>
+      Te amo mi vida 💘
+    </p>
+    <div class="gallery">
+      <h5> Escanealo en Spotify </h5>
+      <img src="img/music.jpeg"/>
+    <div/>
+    
+  `;
+});
+
+// Corazones al tocar ❤️
+document.addEventListener("click",(e)=>{
+  const heart=document.createElement("div");
+  heart.className="tap-heart";
+  heart.innerHTML="❤️";
+  heart.style.left=e.pageX+"px";
+  heart.style.top=e.pageY+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),1600);
+});
+
+function showKiss() {
+  const photo = document.getElementById("kissPhoto");
+  photo.style.display = "block";
+}
+
+</script>
+
+
+</body>
+</html>
